@@ -56,6 +56,8 @@ See [`docs/architecture.md`](docs/architecture.md) for the complete architecture
 
 ## Local Setup
 
+Use Node.js `^20.19.0` or `>=22.12.0` and npm.
+
 ```bash
 npm install
 npm run dev
