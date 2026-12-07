@@ -1,0 +1,1041 @@
+# ROLE
+
+Act as a principal full-stack web developer, AI/ML engineer, product architect, database engineer, UI/UX designer and software quality assurance engineer.
+
+Build a complete, functional and professionally designed web application for an internship selection assignment.
+
+# CRITICAL PLATFORM REQUIREMENT
+
+This project is exclusively a desktop-first, browser-based WEB APPLICATION.
+
+It is NOT an Android application, iOS application or native mobile application.
+
+- Use React, TypeScript, Vite, HTML and CSS.
+- The application must run inside a standard desktop web browser.
+- Use the browser-based live preview.
+- Use a desktop SaaS application layout with a sidebar, navigation, tables, panels and full-width workspaces.
+- Do not use Kotlin, Java, Jetpack Compose, Flutter, React Native, Expo, Android SDK or Gradle.
+- Do not generate Android manifests, APKs or native mobile project files.
+- Do not design the desktop interface inside a narrow mobile-sized container.
+- Mobile responsiveness is secondary to a premium desktop experience.
+- The application must be independently deployable to Vercel or Cloudflare Pages.
+- The project must run using npm install, npm run dev and npm run build.
+
+Before implementing, ensure the project uses the web application build environment.
+
+# PROJECT NAME
+
+FoundrMap
+
+Tagline: Discover. Connect. Grow.
+
+An intelligent, evidence-based Indian startup discovery and personalised professional outreach platform.
+
+# ASSIGNMENT CONTEXT
+
+This application is being developed for an internship selection assignment.
+
+The objective is to build a cold-emailing tool that helps students, job seekers and professionals discover relevant Indian startup founders and generate personalised professional outreach emails.
+
+The evaluators prioritise:
+
+1. A working end-to-end application.
+2. Clear engineering judgment.
+3. Database quality.
+4. Credible founder contact information and verification methodology.
+5. Engineering simplicity and frugality.
+6. Original product thinking.
+7. Excellent UI/UX.
+8. The ability of the developer to explain the implementation during a technical walkthrough.
+
+The application is a functional assignment prototype, not a production-scale commercial platform.
+
+# REFERENCE PRODUCT
+
+Study the publicly accessible reference product:
+
+https://mpped.com/
+
+https://mpped.com/#how
+
+Understand the landing page, product demonstration, user onboarding, background extraction, professional discovery, founder profiles, personalised email generation, email review and outreach tracking.
+
+Do not sign up, pay or access restricted features.
+
+If the product video is inaccessible, use the available public workflow and acknowledge that limitation.
+
+Use Mapped as inspiration for product simplicity and user experience, but create an original application with its own branding, architecture and differentiating features.
+
+# ATTACHED REAL DATABASE
+
+I have attached two CSV files:
+
+1. startups.csv
+2. founders.csv
+
+These contain a personally selected and AI-assisted researched database of Indian and India-origin companies.
+
+The database includes:
+
+- 18 startup and startup-origin companies.
+- 32 founders and co-founders.
+- Company descriptions.
+- Industries and locations.
+- Public professional backgrounds.
+- Technical and professional expertise.
+- Academic affiliations, including IITs, NITs and BITS Pilani where documented.
+- Supporting source URLs.
+- Contact evidence and verification statuses.
+
+Companies include BigBasket, Ola, Sarvam AI, HyperVerge, SNITCH, Qure.ai, Ather Energy, Pixxel, Razorpay, Postman, NIRAMAI, Observe.AI, Yellow.ai, SigTuple, Practo, Delhivery, HackerRank and Meesho.
+
+Some companies are mature startup-origin businesses rather than early-stage startups. Preserve the distinction.
+
+# DATABASE INTEGRATION REQUIREMENTS
+
+Inspect both attached CSV files before building the database schema.
+
+Use their actual column headers and contents as the primary data source.
+
+Do not create fictional startup or founder records.
+
+Implement the following:
+
+- Automatically initialise the real startup database on first launch.
+- Load all 18 startup records and 32 founder records.
+- Connect founders and companies using startup_id.
+- Use founder_id as the unique founder identifier.
+- Preserve existing source URLs and research dates.
+- Handle semicolon-separated multi-value fields.
+- Preserve missing values as unknown or unavailable.
+- Prevent duplicate records during repeated imports.
+- Validate referential integrity.
+- Validate required fields.
+- Support additional CSV imports.
+- Provide import previews and validation summaries.
+- Allow database search, filtering and editing.
+- Persist data across browser refreshes.
+- Do not overwrite existing user edits on subsequent launches.
+- Provide CSV and JSON exports.
+
+Do not fabricate additional professional information, founder emails, funding figures, qualifications or employment history.
+
+Keep actual contact information private and avoid exposing unnecessary contact fields through publicly deployed static assets.
+
+The application should work with its existing real company and founder dataset immediately after launch.
+
+# NON-NEGOTIABLE CONSTRAINTS
+
+- No paid APIs.
+- No API keys required for core functionality.
+- No Gemini API dependency.
+- No OpenAI API dependency.
+- No Claude API dependency.
+- No proprietary hosted AI inference dependency.
+- No Firebase requirement.
+- No paid external database.
+- No cloud GPU requirement.
+- Use open-source models and free libraries.
+- Never commit API keys, passwords or credentials.
+- Never send emails to real founders during the assignment.
+- Do not implement bulk emailing or automated third-party outreach.
+- Do not guess unpublished email addresses.
+- Do not fabricate recommendation results or verification outcomes.
+- Do not use fake production metrics.
+- Prioritise functionality over unnecessary complexity.
+- The application must remain independently runnable after being exported from Google AI Studio.
+
+Google AI Studio is being used as a development tool, not as a runtime AI service.
+
+# TECHNICAL STACK
+
+Frontend:
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui or equivalent open-source UI components
+- React Router
+- Lucide React icons
+- Motion for restrained micro-interactions
+
+Local database:
+
+- IndexedDB
+- Dexie.js
+
+Document processing:
+
+- PDF.js for PDF resume extraction
+- Mammoth.js for DOCX resume extraction
+- Manual text input fallback
+
+Data processing:
+
+- Papa Parse for CSV processing
+- Zod for schema validation
+
+AI and recommendation engine:
+
+- Transformers.js
+- all-MiniLM-L6-v2 or a compatible openly licensed ONNX sentence embedding model
+- Cosine similarity
+- Structured feature matching
+- TF-IDF or weighted keyword matching fallback
+
+Analytics:
+
+- Recharts, only where meaningful
+
+Testing:
+
+- Vitest
+- Playwright or an equivalent browser testing framework
+
+Deployment:
+
+- Vercel or Cloudflare Pages
+- Static frontend hosting
+- No mandatory backend
+- No mandatory environment variables
+
+Use stable and compatible package versions.
+
+If a particular optional library causes compatibility issues, replace it with a simpler open-source alternative rather than breaking the application.
+
+# PRODUCT WORKFLOW
+
+The application must support the following complete journey:
+
+Landing page → Create professional profile → Upload resume → Extract professional facts → Confirm extracted information → Specify career preferences → Discover ranked founders → View founder profile → Generate personalised email → Edit and approve → Perform safe self-addressed test → Track outreach outcome.
+
+All stages must be connected and functional.
+
+# MODULE 1: LANDING PAGE
+
+Build a premium desktop-oriented SaaS landing page.
+
+Include:
+
+- FoundrMap branding.
+- Navigation bar.
+- Strong hero headline.
+- Concise product description.
+- Get Started button.
+- Actual application interface preview.
+- Explanation of the problem.
+- Explanation of the product workflow.
+- Explainable recommendation benefits.
+- Privacy-first resume processing.
+- Personally curated Indian startup database.
+- Evidence-grounded personalisation.
+- Responsible professional outreach.
+- Footer with relevant navigation.
+
+Suggested hero headline:
+
+Find the right founders. Start meaningful conversations.
+
+Suggested supporting text:
+
+Discover Indian startups that align with your skills, interests and ambitions, and turn professional relevance into personalised outreach.
+
+Avoid fabricated testimonials, customer counts, success rates, partnerships or company endorsements.
+
+# MODULE 2: DESKTOP APPLICATION WORKSPACE
+
+Create a separate application workspace after the user clicks Get Started.
+
+Use a persistent desktop sidebar.
+
+Sidebar navigation:
+
+- Overview
+- My Profile
+- Discover
+- Saved Founders
+- Email Studio
+- Outreach Tracker
+- Startup Database
+- Settings
+
+Top navigation:
+
+- Breadcrumbs
+- Search
+- Workspace actions
+- Profile menu
+- Visible assignment test-mode indicator
+
+Use full-width desktop layouts.
+
+For desktop screens, the sidebar should occupy approximately 220–250 pixels, with the remaining viewport available for application content.
+
+Do not use a bottom mobile navigation bar as the primary desktop navigation.
+
+Do not constrain the application to a phone-sized viewport.
+
+# MODULE 3: PROFILE ONBOARDING AND RESUME EXTRACTION
+
+Create a guided onboarding workflow.
+
+Step 1: Upload resume or manually enter profile information.
+
+Step 2: Extract professional background.
+
+Step 3: Confirm extracted facts.
+
+Step 4: Select professional interests and career preferences.
+
+Step 5: Generate recommendations.
+
+Support PDF, DOCX and plain text.
+
+Extract or allow users to enter:
+
+- Name.
+- Professional summary.
+- Education.
+- Institution.
+- Degree.
+- Technical skills.
+- Programming languages.
+- Technologies.
+- Previous companies.
+- Work experience.
+- Internship experience.
+- Academic projects.
+- Personal projects.
+- Research interests.
+- Certifications.
+- Professional achievements.
+- Portfolio links.
+
+Allow users to choose:
+
+- Preferred industries.
+- Preferred cities.
+- Preferred roles.
+- Internship opportunities.
+- Full-time opportunities.
+- Research collaborations.
+- Professional networking.
+
+Use local document parsing and structured section recognition.
+
+Keep extracted fields editable.
+
+Distinguish automatically extracted facts from user-confirmed facts.
+
+Never invent missing qualifications.
+
+If parsing fails or a scanned document is uploaded, provide an honest explanation and manual input fallback.
+
+Do not require unnecessary sensitive personal information.
+
+Process resume contents locally without transmitting them to proprietary AI services.
+
+# MODULE 4: EXPLAINABLE FOUNDER RECOMMENDATION ENGINE
+
+Build a real hybrid recommendation engine using the imported startup and founder database.
+
+Use local semantic embeddings alongside structured matching.
+
+Initial recommendation weights:
+
+- Technical skills and project alignment: 35%.
+- Industry and professional interests: 25%.
+- Career goal and opportunity alignment: 20%.
+- Professional and academic background connections: 10%.
+- Location preference: 10%.
+
+These weights are configurable design assumptions, not experimentally proven optimal weights.
+
+Construct a professional profile representation using confirmed user information.
+
+Construct founder and company representations using the real database fields.
+
+Use all-MiniLM-L6-v2 or a compatible openly licensed ONNX model through Transformers.js.
+
+Compute cosine similarity.
+
+Cache embeddings.
+
+Load the embedding model lazily and show real loading progress.
+
+If model inference fails, automatically activate a functioning TF-IDF or weighted keyword-based fallback.
+
+Clearly indicate whether semantic matching or fallback matching is active.
+
+For missing information:
+
+- Do not invent values.
+- Do not automatically penalise unknown facts as mismatches.
+- Calculate evidence coverage separately.
+- Document the handling of missing components.
+
+Return:
+
+- Founder ID.
+- Overall fit score from 0 to 100.
+- Component-level scores.
+- Matched technical skills.
+- Relevant projects.
+- Industry alignment.
+- Career goal alignment.
+- Professional connections where genuinely supported.
+- Supporting source links.
+- Evidence coverage.
+- Missing information.
+- Human-readable recommendation explanation.
+
+The fit score represents relative relevance. It is not a probability of receiving a reply or job offer.
+
+Rank founders in descending relevance order.
+
+Ensure the recommendations genuinely change when the user's profile or preferences change.
+
+Do not hard-code recommendation percentages.
+
+# MODULE 5: FOUNDER DISCOVERY
+
+Design a desktop-first discovery workspace.
+
+Include:
+
+- Search bar.
+- Recommendation count.
+- Sorting options.
+- Industry filters.
+- Location filters.
+- Career preference filters.
+- Contact availability filters.
+- Minimum match-score filter.
+- Saved-founder filter.
+
+Each recommendation should display:
+
+- Founder name.
+- Current or documented professional role.
+- Company name.
+- Industry.
+- Location.
+- Fit score.
+- Strongest matching reason.
+- Relevant skills or expertise.
+- Contact availability.
+- View Profile action.
+- Save Founder action.
+- Generate Email action.
+
+Use professional, clean cards or a well-designed table layout.
+
+Provide a list and grid view if practical.
+
+Use initials-based avatars when authentic images are unavailable.
+
+Do not generate fake photographs of real founders.
+
+# MODULE 6: DETAILED FOUNDER PROFILE
+
+Create a detailed profile view containing:
+
+- Founder name.
+- Designation.
+- Company.
+- Professional biography.
+- Education, when publicly documented.
+- Previous professional experience.
+- Technical expertise.
+- Professional interests.
+- Company description.
+- Company website.
+- Careers page, where available.
+- Supporting source links.
+- Data verification date.
+- Contact evidence.
+- Recommendation score breakdown.
+- Explanation of why the founder is relevant.
+- Personalisation opportunities.
+- Save and Generate Email actions.
+
+Display missing information as unavailable.
+
+Never fabricate shared education, mutual connections or professional experiences.
+
+Include an optional manually maintained relationship status:
+
+- Existing professional connection.
+- Company-level connection.
+- New contact.
+- Unknown.
+
+Do not claim that LinkedIn has been integrated or that actual connections have been accessed.
+
+# MODULE 7: STARTUP DATABASE MANAGEMENT
+
+Build a dedicated database management screen.
+
+Include:
+
+- Startup and founder tables.
+- Search.
+- Sorting.
+- Industry and location filters.
+- Company profiles.
+- Founder records.
+- CSV import.
+- Import validation.
+- CSV export.
+- Record editing.
+- Duplicate detection.
+- Source evidence.
+- Research dates.
+- Missing-field indicators.
+- Data completeness metrics.
+- Backup and restore.
+
+Calculate all database counts from actual stored records.
+
+Never use decorative hard-coded statistics.
+
+# MODULE 8: FOUNDER CONTACT EVIDENCE
+
+Implement a transparent contact evidence management system.
+
+Preserve the contact information and classifications already available in the CSV files.
+
+Distinguish:
+
+- Publicly documented founder professional contact.
+- Official recruiting contact.
+- Official general company contact.
+- Domain mail configuration checked.
+- Individual mailbox validity unknown.
+- Contact unavailable.
+
+Important:
+
+- A general company contact is not a founder's direct email.
+- An MX record is not proof that an individual mailbox exists.
+- Do not infer or guess unpublished addresses.
+- Do not automatically probe third-party mail servers.
+- Do not fabricate verified email statuses.
+- Do not send verification messages to real founders.
+
+Support importing externally obtained domain-validation results.
+
+Display the contact source URL, validation date and limitations.
+
+When no contact is available, show the official company contact or careers page if documented.
+
+The interface must remain usable even when a founder's direct contact is unavailable.
+
+# MODULE 9: PERSONALISED EMAIL STUDIO
+
+Create a premium desktop split-panel email composer.
+
+Left panel:
+
+- Selected founder profile.
+- Company information.
+- Relevant user skills.
+- Relevant user projects.
+- Matching reasons.
+- Supporting evidence.
+- Contact availability.
+
+Right panel:
+
+- Email purpose.
+- Tone selection.
+- Subject line.
+- Editable email body.
+- Quality checks.
+- Draft history.
+- Review and approval controls.
+
+Support email purposes:
+
+- Internship enquiry.
+- Full-time opportunity enquiry.
+- Research collaboration.
+- Professional networking.
+- Informational conversation.
+
+Support tones:
+
+- Professional.
+- Concise.
+- Conversational.
+
+Use an evidence-grounded dynamic template engine that constructs emails using verified profile and founder facts.
+
+Do not require any external generative AI API.
+
+Each email should include:
+
+- Relevant greeting.
+- Brief introduction.
+- Specific reason for contacting the founder.
+- Relevant professional experience or project.
+- Genuine alignment with the company.
+- Appropriate call to action.
+
+Target approximately 70–120 words.
+
+Avoid:
+
+- Generic flattery.
+- Repetitive wording.
+- Excessive self-promotion.
+- Unsupported claims.
+- Artificially formal language.
+- Fabricated common connections.
+- Unconfirmed job openings.
+- Misleading personalisation.
+
+If no genuine shared background exists, personalise based on documented professional relevance.
+
+Provide:
+
+- Generate email.
+- Regenerate email.
+- Edit subject and body.
+- Save draft.
+- Copy email.
+- Restore previous draft.
+- Approve email.
+
+Preserve manually edited content unless regeneration is explicitly requested.
+
+Clearly describe email generation as evidence-grounded template generation rather than falsely claiming generative LLM inference.
+
+# MODULE 10: EMAIL QUALITY ASSISTANT
+
+Implement transparent rule-based email quality checks.
+
+Check for:
+
+- Missing subject.
+- Incorrect recipient name.
+- Excessive length.
+- Missing introduction.
+- Missing personalisation.
+- Missing call to action.
+- Unresolved placeholders.
+- Unsupported factual claims.
+- Duplicate outreach.
+- Missing or uncertain contact information.
+
+Provide actionable improvement suggestions.
+
+Display the evidence used to construct personalised statements.
+
+Do not claim to predict actual reply probability, spam probability or email deliverability.
+
+# MODULE 11: HUMAN REVIEW AND SAFE TEST SEND
+
+The application must permanently operate in assignment test mode.
+
+Never send emails to real founders.
+
+Require explicit user approval before enabling the test-send action.
+
+Separate the original professional recipient from the actual self-test recipient.
+
+Implement a self-addressed email-client handoff using a mailto link or equivalent mechanism.
+
+The user should explicitly enter and confirm their own email address.
+
+After opening the email client, the user must manually send the message and confirm receipt.
+
+Clearly distinguish these statuses:
+
+- Draft created.
+- Reviewed.
+- Approved.
+- Email client opened.
+- Test send attempted.
+- Self-addressed test receipt manually confirmed.
+
+Opening the email client must not automatically mark an email as sent.
+
+Do not implement automatic external email delivery or bulk outreach.
+
+Optionally document a local Mailpit SMTP test setup, but do not make it mandatory for the web application.
+
+The browser-based application must work without a mail server or email API.
+
+# MODULE 12: OUTREACH TRACKER
+
+Create a lightweight professional outreach management system.
+
+Track:
+
+- Founder.
+- Company.
+- Subject.
+- Email purpose.
+- Current status.
+- Date created.
+- Date reviewed.
+- Last activity.
+- Notes.
+- Follow-up date where applicable.
+
+Support:
+
+- Saved.
+- Draft created.
+- Reviewed.
+- Approved.
+- Test attempted.
+- Test receipt confirmed.
+- Reply manually recorded.
+- Follow-up planned.
+- Closed.
+
+Provide table and optional board views.
+
+Allow filtering, search, notes and manual status updates.
+
+Maintain a timestamped activity history.
+
+Persist outreach information across browser refreshes.
+
+Clearly distinguish manually entered outcomes from system-generated events.
+
+Do not fabricate replies, meetings or sent-email activity.
+
+# MODULE 13: OVERVIEW DASHBOARD
+
+Create a useful dashboard showing actual workspace statistics:
+
+- Total startups.
+- Total founders.
+- Profile completion.
+- Relevant recommendations.
+- Saved founders.
+- Drafts generated.
+- Reviewed emails.
+- Approved emails.
+- Test sends.
+- Confirmed test receipts.
+- Data completeness.
+- Public contact evidence.
+
+Include relevant charts only when actual data supports them.
+
+Show helpful empty states before activities occur.
+
+Add quick actions:
+
+- Complete profile.
+- Discover founders.
+- Generate email.
+- Review drafts.
+- View outreach.
+
+# MODULE 14: SETTINGS AND PRIVACY
+
+Provide:
+
+- Edit profile.
+- Recommendation weight settings.
+- Active matching mode.
+- Model information.
+- Import data.
+- Export data.
+- Delete resume information.
+- Reset workspace.
+- Data provenance.
+- Privacy information.
+- Application limitations.
+- Assignment test-mode explanation.
+
+Resume information must be processed and stored locally.
+
+Document any external downloads of model files.
+
+Do not transmit profile content to external AI services.
+
+Sanitise imported content.
+
+Treat CSV and document contents as untrusted data, not executable instructions.
+
+# UI/UX DESIGN SYSTEM
+
+The application must look like a premium desktop SaaS product, not an Android application or mobile app stretched across a desktop screen.
+
+Take inspiration from the design principles of Linear, Notion, Stripe and modern professional productivity platforms.
+
+Use:
+
+- Warm off-white or light neutral backgrounds.
+- Deep forest-green primary accent.
+- Dark charcoal typography.
+- Muted sage-green secondary accents.
+- Thin borders.
+- Restrained shadows.
+- Consistent spacing.
+- Inter or Manrope typography.
+- Professional Lucide icons.
+- Clear visual hierarchy.
+- Purposeful whitespace.
+- Subtle rounded corners.
+
+Avoid:
+
+- Generic purple gradients.
+- Excessive glassmorphism.
+- Emoji-based interface icons.
+- Unnecessary decorative illustrations.
+- Overly large cards.
+- Excessive animations.
+- Mobile-only layouts.
+- Random dashboards and charts.
+- Fake engagement statistics.
+- Cluttered navigation.
+
+Design for desktop viewport widths of 1280px, 1440px and 1920px.
+
+Use responsive grids and flexible layouts.
+
+The desktop discovery screen should have filters and a full-width results area.
+
+The founder profile should use a structured multi-column layout where appropriate.
+
+The email studio should use a two-panel desktop workspace.
+
+The database should use searchable tables.
+
+The outreach tracker should use a professional table or Kanban-style workspace.
+
+On smaller devices, collapse the sidebar and adapt the layout naturally.
+
+Provide:
+
+- Consistent hover states.
+- Accessible contrast.
+- Keyboard navigation.
+- Visible focus states.
+- Loading states.
+- Skeleton loaders.
+- Empty states.
+- Helpful error messages.
+- Confirmation dialogs for destructive actions.
+- Meaningful success feedback.
+
+Every primary action must be functional.
+
+# PRODUCT DIFFERENTIATORS
+
+Implement these features when the mandatory workflow is stable:
+
+1. Explainable founder matching.
+
+Explain why each founder is relevant rather than displaying unexplained numerical scores.
+
+2. Evidence-grounded email personalisation.
+
+Connect every important personalised statement to confirmed user or founder information.
+
+3. Data provenance.
+
+Show where professional facts came from and when they were collected.
+
+4. Contact confidence transparency.
+
+Distinguish public contact evidence from actual mailbox verification.
+
+5. Network-aware recommendations.
+
+Allow users to manually classify existing professional relationships without claiming LinkedIn integration.
+
+6. Recommendation preference controls.
+
+Allow users to adjust matching weights and see recommendations update.
+
+7. Human-in-the-loop outreach.
+
+Keep users responsible for reviewing and approving email content.
+
+8. Local-first architecture.
+
+Provide privacy, low operating costs and independence from proprietary AI APIs.
+
+# PROJECT STRUCTURE
+
+Use a clean and understandable project structure.
+
+src/
+  components/
+  pages/
+  layouts/
+  features/
+    onboarding/
+    discovery/
+    database/
+    email/
+    outreach/
+  services/
+    resumeParser/
+    recommendationEngine/
+    embeddingEngine/
+    emailComposer/
+    contactValidation/
+  database/
+  schemas/
+  hooks/
+  types/
+  utils/
+  tests/
+
+data/
+  startups.csv
+  founders.csv
+
+public/
+
+docs/
+
+README.md
+package.json
+package-lock.json
+vite.config.ts
+tsconfig.json
+.gitignore
+
+Separate business logic from UI components.
+
+Keep recommendation calculations, database operations, resume parsing and email construction modular.
+
+Use meaningful variable and function names.
+
+Avoid unnecessary abstractions and overengineering.
+
+The code must be understandable during an internship technical walkthrough.
+
+# DOCUMENTATION
+
+Generate a README containing:
+
+- Project overview.
+- Problem statement.
+- Features.
+- Architecture.
+- Technical stack.
+- Local setup.
+- Database schema.
+- Data sources.
+- Recommendation methodology.
+- Recommendation formula.
+- Open-source model details and licence.
+- Email generation methodology.
+- Contact validation limitations.
+- Safe test-send instructions.
+- Privacy considerations.
+- Deployment instructions.
+- Known limitations.
+
+Also generate:
+
+- docs/architecture.md
+- docs/data_dictionary.md
+- docs/methodology.md
+- docs/testing.md
+- docs/cost_analysis.md
+
+The cost analysis must distinguish direct software expenditure from human research and verification effort.
+
+Provide a cost-estimation formula for researching 1,000 founders.
+
+Do not invent measured research times, verification rates or performance results.
+
+Document actual implementation choices rather than describing unfinished features as completed.
+
+# DEVELOPMENT PRIORITIES
+
+P0: Mandatory functionality.
+
+- Desktop web application.
+- Real database initialisation.
+- Resume parsing.
+- Editable professional profile.
+- Founder recommendations.
+- Founder profile views.
+- Personalised email generation.
+- Email editing and approval.
+- Self-addressed test workflow.
+- Persistent outreach tracking.
+
+P1: Product quality.
+
+- Local semantic embeddings.
+- Explainable scores.
+- Source provenance.
+- Contact transparency.
+- Responsive desktop UI.
+- Email quality assistant.
+- Data export.
+
+P2: Optional enhancements.
+
+- Advanced analytics.
+- Board view.
+- Draft version history.
+- Recommendation diversity.
+- Additional animations.
+
+Complete and verify P0 before implementing P1 or P2.
+
+Do not sacrifice core reliability for optional features.
+
+# TESTING AND ACCEPTANCE CRITERIA
+
+Verify that:
+
+1. The application opens in a desktop web browser.
+2. All 18 startups are loaded.
+3. All 32 founders are loaded.
+4. Startup-founder relationships are valid.
+5. A real PDF or DOCX resume can be processed.
+6. Extracted fields can be edited.
+7. Recommendations respond to user profile changes.
+8. Founder details display actual database information.
+9. Personalised emails use supported facts.
+10. Users can edit and approve emails.
+11. Real founders cannot accidentally receive assignment test emails.
+12. Self-addressed test receipt can be manually recorded.
+13. Outreach information survives browser refresh.
+14. Database import does not create duplicates.
+15. Missing information remains unknown.
+16. The application works without proprietary API keys.
+17. Model failure activates the documented fallback.
+18. All primary navigation links and buttons work.
+19. The production build succeeds.
+20. The exported project runs independently of Google AI Studio.
+
+Run actual available tests and report observed results.
+
+Do not invent test pass counts.
+
+# FINAL IMPLEMENTATION INSTRUCTION
+
+Build the complete application directly in the current WEB APPLICATION workspace.
+
+Use the attached real startup and founder datasets from the beginning.
+
+Do not build an Android application.
+
+Do not return only a proposal, architecture explanation, pseudocode or static UI mockup.
+
+Implement the actual working React web application.
+
+Start with the project structure, database initialisation and mandatory application workflow.
+
+Then implement recommendation intelligence, email personalisation, outreach tracking and UI refinement.
+
+Ensure the final product is a functional, visually polished, desktop-first web application that can be exported, run locally and deployed to Vercel or Cloudflare Pages.
