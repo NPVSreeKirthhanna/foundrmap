@@ -321,7 +321,7 @@ export default function SettingsPage() {
       {/* Default Self-Test Email + Data Actions */}
       <section className="rounded-xl border border-[#E5E4DF] bg-white p-6 space-y-4">
         <h2 className="text-base font-semibold text-[#181A18]">
-          Assignment Test-Mode & Data Controls
+          Demo Mode & Data Controls
         </h2>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
@@ -402,7 +402,7 @@ export default function SettingsPage() {
         <p className="flex items-start gap-2">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#14452F]" />
           <span>
-            <span className="font-medium text-[#181A18]">Assignment Test Mode:</span> FoundrMap
+            <span className="font-medium text-[#181A18]">Demo Mode:</span> FoundrMap
             never sends messages to real founders or probes mail servers. All outreach testing uses
             human-approved drafts handed off to your local email client addressed strictly to your
             own confirmed email address.
@@ -413,7 +413,7 @@ export default function SettingsPage() {
       <ConfirmDialog
         open={confirmAction === 'delete_resume'}
         title="Delete local resume information?"
-        description="This clears your uploaded resume text, extracted education, skills, projects, and experiences from IndexedDB while keeping your startup database intact."
+        description="This clears your uploaded resume text, extracted education, skills, projects, and experiences from IndexedDB while keeping your founders list intact."
         confirmLabel="Delete Resume Data"
         destructive
         onConfirm={handleDeleteResume}

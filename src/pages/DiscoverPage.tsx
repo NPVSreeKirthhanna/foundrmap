@@ -131,11 +131,6 @@ export default function DiscoverPage() {
     sortBy,
   ]);
 
-  const activeEngineLabel =
-    recommendations[0]?.matching_mode === 'semantic_onnx'
-      ? 'Semantic Embeddings (Xenova/all-MiniLM-L6-v2)'
-      : 'TF-IDF & Weighted Feature Fallback';
-
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -146,8 +141,7 @@ export default function DiscoverPage() {
           </h1>
           <p className="mt-1 text-sm text-[#5C615D]">
             Showing <span className="font-mono font-medium text-[#181A18] tabular-nums">{filtered.length}</span>{' '}
-            of {recommendations.length} founders · Active mode:{' '}
-            <span className="font-medium text-[#14452F]">{activeEngineLabel}</span>
+            of {recommendations.length} founders
           </p>
         </div>
 
@@ -198,7 +192,7 @@ export default function DiscoverPage() {
       {embeddingProgress.status === 'loading' && (
         <div className="rounded-xl border border-[#E5E4DF] bg-white p-4 text-xs">
           <div className="flex items-center justify-between text-[#181A18]">
-            <span>{embeddingProgress.message}</span>
+            <span>Computing founder match scores...</span>
             <span className="font-mono tabular-nums">{embeddingProgress.progressPercent}%</span>
           </div>
           <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E5E4DF]">

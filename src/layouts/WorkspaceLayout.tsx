@@ -24,7 +24,7 @@ const NAV_ITEMS = [
   { to: '/app/saved', label: 'Saved Founders', icon: Bookmark },
   { to: '/app/email', label: 'Email Studio', icon: Mail },
   { to: '/app/outreach', label: 'Outreach Tracker', icon: Send },
-  { to: '/app/database', label: 'Startup Database', icon: Database },
+  { to: '/app/database', label: 'Founders list', icon: Database },
   { to: '/app/settings', label: 'Settings', icon: Settings },
 ];
 
@@ -45,7 +45,7 @@ function useBreadcrumbs(): Array<{ label: string; to?: string }> {
     saved: 'Saved Founders',
     email: 'Email Studio',
     outreach: 'Outreach Tracker',
-    database: 'Startup Database',
+    database: 'Founders list',
     settings: 'Settings',
     founders: 'Founder Profile',
   };
@@ -70,7 +70,6 @@ export default function WorkspaceLayout() {
     founders,
     profile,
     profileCompleteness,
-    embeddingProgress,
     savedFounders,
   } = useWorkspace();
   const [searchInput, setSearchInput] = useState('');
@@ -155,12 +154,6 @@ export default function WorkspaceLayout() {
               {startups.length} · {founders.length}
             </span>
           </div>
-          <div className="flex items-center justify-between">
-            <span>Engine</span>
-            <span className="truncate max-w-[125px] text-right font-mono text-[#181A18]">
-              {embeddingProgress.status === 'ready' ? 'MiniLM ONNX' : 'TF-IDF Ready'}
-            </span>
-          </div>
         </div>
       </div>
     </div>
@@ -232,10 +225,10 @@ export default function WorkspaceLayout() {
 
             <div
               className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[#CFE0D5] bg-[#E8F0EB] px-2.5 py-1 text-xs font-medium text-[#14452F] whitespace-nowrap shrink-0"
-              title="Real founders are never emailed. Self-addressed test mode only."
+              title="Real founders are never emailed. Self-addressed demo mode only."
             >
               <ShieldCheck className="h-3.5 w-3.5" />
-              <span>Assignment Test Mode</span>
+              <span>Demo</span>
             </div>
 
             <Link

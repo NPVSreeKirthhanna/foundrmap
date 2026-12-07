@@ -58,7 +58,7 @@ export default function LandingPage() {
               href="#database"
               className="hover:text-[#181A18] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
-              Database
+              Founders list
             </a>
             <a
               href="#privacy"
@@ -158,7 +158,7 @@ export default function LandingPage() {
                     Interactive Workspace Preview — Real Curated Dataset
                   </div>
                   <div className="text-xs text-[#5C615D] font-mono">
-                    Assignment Test Mode
+                    Demo
                   </div>
                 </div>
 
@@ -322,7 +322,7 @@ export default function LandingPage() {
                 {
                   num: '02.',
                   title: 'Discover ranked founders',
-                  desc: 'Combine local all-MiniLM-L6-v2 semantic embeddings with transparent weights across skills, industry, goals, background, and location.',
+                  desc: 'Combine local semantic matching with transparent weights across skills, industry, goals, background, and location.',
                   icon: SlidersHorizontal,
                 },
                 {
@@ -334,7 +334,7 @@ export default function LandingPage() {
                 {
                   num: '04.',
                   title: 'Approve & self-test safely',
-                  desc: 'Operate in Assignment Test Mode: approve the draft, hand off to your email client addressed to your own inbox, and log outcomes in Outreach Tracker.',
+                  desc: 'Operate in Demo mode: approve the draft, hand off to your email client addressed to your own inbox, and log outcomes in Outreach Tracker.',
                   icon: ShieldCheck,
                 },
               ].map((step) => {
@@ -432,7 +432,7 @@ export default function LandingPage() {
                 <p className="mt-3 text-sm leading-relaxed text-[#5C615D]">
                   Resumes are parsed and embedded locally in your browser using open-source libraries,
                   with automatic TF-IDF fallback if model weights cannot be fetched. FoundrMap operates
-                  permanently in Assignment Test Mode: drafts can only be test-sent to your own
+                  permanently in Demo mode: drafts can only be test-sent to your own
                   confirmed email address via your local email client.
                 </p>
               </div>
@@ -473,7 +473,7 @@ export default function LandingPage() {
               Discover Founders
             </Link>
             <Link to="/app/database" className="hover:text-[#181A18]">
-              Startup Database
+              Founders list
             </Link>
             <Link to="/app/settings" className="hover:text-[#181A18]">
               Privacy & Settings

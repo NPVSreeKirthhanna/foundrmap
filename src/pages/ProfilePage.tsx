@@ -4,7 +4,6 @@ import {
   AlertCircle,
   ArrowRight,
   CheckCircle2,
-  FileText,
   Plus,
   RefreshCw,
   Trash2,
@@ -83,14 +82,12 @@ export default function ProfilePage() {
     profile,
     updateProfile,
     refreshRecommendations,
-    embeddingProgress,
     isScoring,
   } = useWorkspace();
 
   const [step, setStep] = useState<number>(1);
   const hasInitializedStepRef = useRef(false);
   const [draft, setDraft] = useState<UserProfile>(profile);
-  const [manualText, setManualText] = useState<string>(profile.resume_raw_text || '');
   const [extractWarnings, setExtractWarnings] = useState<string[]>([]);
   const [isExtracting, setIsExtracting] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string>('');
@@ -108,7 +105,6 @@ export default function ProfilePage() {
 
   useEffect(() => {
     setDraft(profile);
-    setManualText(profile.resume_raw_text || '');
     setSkillsText(profile.technical_skills.join(', '));
     setLangsText(profile.programming_languages.join(', '));
     setTechsText(profile.technologies.join(', '));
@@ -132,7 +128,6 @@ export default function ProfilePage() {
   ) => {
     const parsed = parseResumeText(rawText, fileName, fileType, isLikelyScanned, warnings);
     setExtractWarnings(parsed.warnings);
-    setManualText(rawText);
 
     const next: UserProfile = {
       ...draft,
@@ -214,24 +209,6 @@ export default function ProfilePage() {
       setErrorMessage(
         err instanceof Error ? err.message : 'Unable to parse the selected document.'
       );
-    } finally {
-      setIsExtracting(false);
-    }
-  };
-
-  const handleParseManualText = async () => {
-    if (!manualText.trim()) {
-      setErrorMessage('Paste resume text or upload a PDF/DOCX/TXT file first.');
-      return;
-    }
-    setErrorMessage('');
-    setStatusMessage('');
-    setIsExtracting(true);
-    try {
-      await applyExtractedResult(manualText, draft.resume_file_name || 'Manual paste', 'manual');
-      setStatusMessage('Extracted structured fields from your pasted text.');
-    } catch (err) {
-      setErrorMessage(err instanceof Error ? err.message : 'Unable to extract text.');
     } finally {
       setIsExtracting(false);
     }
@@ -411,73 +388,44 @@ export default function ProfilePage() {
         </div>
       )}
 
-      {/* STEP 1: Upload or Manual Input */}
+      {/* STEP 1: Upload Resume */}
       {step === 1 && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-5 rounded-xl border border-[#E5E4DF] bg-white p-6 space-y-4">
-            <h2 className="text-base font-semibold text-[#181A18]">
-              Upload PDF, DOCX, or TXT Resume
-            </h2>
-            <p className="text-xs leading-relaxed text-[#5C615D]">
-              Select a resume file from your computer. Text extraction happens strictly inside
-              your browser; if your PDF is a scanned image, you can paste plain text on the right.
-            </p>
+        <div className="rounded-xl border border-[#E5E4DF] bg-white p-6 space-y-4 max-w-2xl">
+          <h2 className="text-base font-semibold text-[#181A18]">
+            Upload PDF, DOCX, or TXT Resume
+          </h2>
+          <p className="text-xs leading-relaxed text-[#5C615D]">
+            Select a resume file from your computer. Text extraction happens strictly inside your
+            browser, or skip directly to enter your profile details manually.
+          </p>
 
-            <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#CFCFC7] bg-[#FAF9F6] px-6 py-10 text-center hover:border-[#14452F] transition-colors">
-              <Upload className="h-7 w-7 text-[#14452F]" />
-              <span className="mt-3 text-sm font-medium text-[#181A18]">
-                {isExtracting ? 'Extracting text locally...' : 'Choose PDF, DOCX, or TXT file'}
-              </span>
-              <span className="mt-1 text-xs text-[#5C615D]">
-                {draft.resume_file_name
-                  ? `Last loaded: ${draft.resume_file_name}`
-                  : 'No file uploaded yet'}
-              </span>
-              <input
-                type="file"
-                accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
-                onChange={handleFileUpload}
-                className="sr-only"
-              />
-            </label>
-
-            <div className="border-t border-[#E5E4DF] pt-4 flex items-center justify-between text-xs">
-              <span className="text-[#5C615D]">Prefer to type directly?</span>
-              <button
-                type="button"
-                onClick={() => setStep(3)}
-                className="font-medium text-[#14452F] hover:underline"
-              >
-                Skip to Manual Editor
-              </button>
-            </div>
-          </div>
-
-          <div className="lg:col-span-7 rounded-xl border border-[#E5E4DF] bg-white p-6 space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-[#181A18]">
-                Manual Text Input Fallback
-              </h2>
-              <span className="text-xs text-[#5C615D]">Zero external transmission</span>
-            </div>
-            <textarea
-              rows={11}
-              value={manualText}
-              onChange={(e) => setManualText(e.target.value)}
-              placeholder="Paste your resume text here (Name, Education, Skills, Projects, Experience)..."
-              className="w-full rounded-lg border border-[#E5E4DF] bg-[#FAF9F6] p-3.5 text-xs leading-relaxed text-[#181A18] focus:border-[#14452F] focus:outline-none"
+          <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#CFCFC7] bg-[#FAF9F6] px-6 py-10 text-center hover:border-[#14452F] transition-colors">
+            <Upload className="h-7 w-7 text-[#14452F]" />
+            <span className="mt-3 text-sm font-medium text-[#181A18]">
+              {isExtracting ? 'Extracting text locally...' : 'Choose PDF, DOCX, or TXT file'}
+            </span>
+            <span className="mt-1 text-xs text-[#5C615D]">
+              {draft.resume_file_name
+                ? `Last loaded: ${draft.resume_file_name}`
+                : 'No file uploaded yet'}
+            </span>
+            <input
+              type="file"
+              accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
+              onChange={handleFileUpload}
+              className="sr-only"
             />
-            <div className="flex justify-end gap-3">
-              <button
-                type="button"
-                onClick={handleParseManualText}
-                disabled={isExtracting}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#14452F] px-4 py-2 text-xs font-medium text-white hover:bg-[#0F3524] disabled:opacity-50"
-              >
-                <FileText className="h-3.5 w-3.5" />
-                Extract Structured Facts
-              </button>
-            </div>
+          </label>
+
+          <div className="border-t border-[#E5E4DF] pt-4 flex items-center justify-between text-xs">
+            <span className="text-[#5C615D]">Prefer to enter fields directly?</span>
+            <button
+              type="button"
+              onClick={() => setStep(3)}
+              className="font-medium text-[#14452F] hover:underline"
+            >
+              Skip to Manual Editor
+            </button>
           </div>
         </div>
       )}
@@ -491,7 +439,7 @@ export default function ProfilePage() {
                 Extracted Document Preview
               </h2>
               <p className="text-xs text-[#5C615D]">
-                Source: {draft.resume_file_name || 'Manual input'} — verify before editing fields.
+                Source: {draft.resume_file_name || 'Uploaded resume'} — verify before editing fields.
               </p>
             </div>
             <button
@@ -513,7 +461,7 @@ export default function ProfilePage() {
           )}
 
           <pre className="max-h-96 overflow-auto rounded-lg border border-[#E5E4DF] bg-[#FAF9F6] p-4 font-mono text-xs leading-relaxed text-[#181A18] whitespace-pre-wrap">
-            {manualText || 'No raw text extracted yet. Return to Step 1 to upload or paste text.'}
+            {draft.resume_raw_text || 'No raw text extracted yet. Return to Step 1 to upload a resume file.'}
           </pre>
         </div>
       )}
@@ -1146,26 +1094,10 @@ export default function ProfilePage() {
               Generate Explainable Founder Recommendations
             </h2>
             <p className="mt-1 text-sm text-[#5C615D]">
-              FoundrMap lazily loads the open-source <span className="font-mono">all-MiniLM-L6-v2</span>{' '}
-              ONNX sentence embedding model in your browser and automatically falls back to
-              deterministic TF-IDF similarity if model weights cannot be loaded.
+              FoundrMap computes founder fit scores locally in your browser across skills, industry,
+              career goals, background connections, and location preferences. Matching preferences can
+              be configured anytime in Settings.
             </p>
-          </div>
-
-          <div className="rounded-lg border border-[#E5E4DF] bg-[#FAF9F6] p-4 space-y-2 text-xs">
-            <div className="flex items-center justify-between">
-              <span className="font-medium text-[#181A18]">Matching Engine Status</span>
-              <span className="font-mono text-[#14452F]">{embeddingProgress.status.toUpperCase()}</span>
-            </div>
-            <p className="text-[#5C615D]">{embeddingProgress.message}</p>
-            {embeddingProgress.status === 'loading' && (
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E5E4DF]">
-                <div
-                  className="h-full bg-[#14452F] transition-all"
-                  style={{ width: `${embeddingProgress.progressPercent}%` }}
-                />
-              </div>
-            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-3">

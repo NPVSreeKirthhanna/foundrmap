@@ -878,7 +878,7 @@ export default function EmailStudioPage() {
                   Human Review & Safe Self-Addressed Test Send
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-[#5C615D]">
-                  FoundrMap operates permanently in Assignment Test Mode. Real founders are never
+                  FoundrMap operates permanently in Demo mode. Real founders are never
                   emailed. Approve the draft above, then enter and confirm your own email address to
                   test the message via your email client.
                 </p>

@@ -214,7 +214,7 @@ export default function DatabasePage() {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <h1 className="font-display text-2xl font-bold tracking-tight text-[#181A18]">
-            Startup & Founder Database
+            Founders list
           </h1>
           <p className="mt-1 text-sm text-[#5C615D]">
             All counts and completeness figures are computed directly from IndexedDB records.

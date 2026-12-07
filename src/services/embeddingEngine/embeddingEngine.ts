@@ -65,8 +65,10 @@ export function cosineSimilarity(a: number[], b: number[]): number {
     normB += b[i] * b[i];
   }
   const denom = Math.sqrt(normA) * Math.sqrt(normB);
-  if (denom === 0) return 0;
-  return Math.max(0, Math.min(1, dot / denom));
+  if (denom === 0 || !Number.isFinite(denom)) return 0;
+  const raw = dot / denom;
+  if (!Number.isFinite(raw)) return 0;
+  return Math.max(0, Math.min(1, raw));
 }
 
 const STOPWORDS = new Set([
